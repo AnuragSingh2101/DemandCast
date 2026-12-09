@@ -687,6 +687,33 @@ elif page == "🚚 Logistics & Operations":
         )
 
 # -----------------------------------------------------------------------------
+# PRESCRIPTIVE INVENTORY PLANNER
+# -----------------------------------------------------------------------------
+with st.expander("📦 Prescriptive Inventory & Safety Stock Planner", expanded=False):
+    from src.evaluation.inventory import compute_inventory_plan
+
+    pcol1, pcol2, pcol3, pcol4 = st.columns(4)
+    with pcol1:
+        avg_demand_in = st.number_input("Avg Weekly Demand (units)", min_value=0.0, value=120.0, step=10.0)
+    with pcol2:
+        mae_in = st.number_input("Forecast MAE (units/week)", min_value=0.0, value=40.1, step=1.0)
+    with pcol3:
+        lead_time_in = st.slider("Lead Time (weeks)", min_value=0.5, max_value=8.0, value=2.0, step=0.5)
+    with pcol4:
+        service_level_in = st.slider("Target Service Level", min_value=0.80, max_value=0.99, value=0.95, step=0.01)
+
+    plan = compute_inventory_plan(
+        avg_weekly_demand=avg_demand_in,
+        forecast_mae=mae_in,
+        lead_time_weeks=lead_time_in,
+        service_level=service_level_in,
+    )
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Cycle Stock", f"{plan.cycle_stock:,.1f} units")
+    m2.metric("Safety Stock", f"{plan.safety_stock:,.1f} units")
+    m3.metric("Reorder Point (ROP)", f"{plan.reorder_point:,.1f} units")
+
+# -----------------------------------------------------------------------------
 # GLOBAL FOOTER
 # -----------------------------------------------------------------------------
 st.markdown("---")

@@ -63,34 +63,35 @@ st.markdown("""
         margin-bottom: 1.5rem;
     }
     .kpi-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
+        background: var(--secondary-background-color);
+        border: 1px solid rgba(128, 128, 128, 0.25);
         border-radius: 10px;
         padding: 1.1rem 1.25rem;
         flex: 1;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .kpi-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
     .kpi-label {
         font-size: 0.8rem;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: #64748b;
+        color: var(--text-color);
+        opacity: 0.72;
         font-weight: 600;
         margin-bottom: 0.4rem;
     }
     .kpi-value {
         font-size: 1.6rem;
         font-weight: 700;
-        color: #0f172a;
+        color: var(--text-color);
     }
     .kpi-trend {
         font-size: 0.8rem;
-        color: #059669;
+        color: #10b981;
         margin-top: 0.25rem;
         display: flex;
         align-items: center;
@@ -99,9 +100,9 @@ st.markdown("""
 
     /* Model winner badge */
     .winner-badge {
-        background: #ecfdf5;
+        background: rgba(16, 185, 129, 0.15);
         border: 1px solid #10b981;
-        color: #065f46;
+        color: #10b981;
         padding: 0.2rem 0.6rem;
         border-radius: 9999px;
         font-size: 0.75rem;
@@ -113,7 +114,7 @@ st.markdown("""
     .section-title {
         font-size: 1.2rem;
         font-weight: 600;
-        color: #1e293b;
+        color: var(--text-color);
         margin-top: 0.5rem;
         margin-bottom: 1rem;
         display: flex;
